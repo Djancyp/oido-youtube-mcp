@@ -53,7 +53,7 @@ func MyChannel(ctx context.Context) (*youtube.Channel, error) {
 	if err != nil {
 		return nil, err
 	}
-	res, err := svc.Channels.List([]string{"snippet", "statistics", "contentDetails"}).Mine(true).Do()
+	res, err := svc.Channels.List([]string{"snippet", "statistics", "contentDetails"}).Mine(true).Context(ctx).Do()
 	if err != nil {
 		return nil, err
 	}
